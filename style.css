@@ -1477,3 +1477,11 @@ details[open] .faq-question::after{
 html{
   scroll-padding-top: calc(var(--header-h, 64px) + 10px);
 }
+.page-past-sokai main {
+  padding-bottom: 0;
+}
+
+.past-sokai-notice p {
+  margin: 0;
+  font-weight: 700;
+}
