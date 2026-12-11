@@ -240,6 +240,44 @@ window.addEventListener('resize', () => {
   });
 })();
 
+// ===== Previous event photo gallery =====
+(() => {
+  const photo = document.getElementById('sokai-gallery-photo');
+  const gallery = document.getElementById('sokai-gallery-thumbs');
+  if (!photo || !gallery) return;
+
+  const buttons = Array.from(gallery.querySelectorAll('button'));
+
+  function selectPhoto(button) {
+    const thumbnail = button.querySelector('img');
+    photo.src = thumbnail.src;
+    photo.alt = thumbnail.alt;
+
+    buttons.forEach((option) => {
+      option.setAttribute('aria-pressed', String(option === button));
+    });
+  }
+
+  gallery.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button) selectPhoto(button);
+  });
+
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const current = buttons.indexOf(document.activeElement);
+    if (current === -1) return;
+
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    const next = buttons[(current + direction + buttons.length) % buttons.length];
+    next.focus();
+    selectPhoto(next);
+  });
+
+  gallery.hidden = false;
+})();
+
 // ===== News list =====
 (() => {
   const btn = document.getElementById("newsToggle");
