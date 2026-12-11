@@ -20,6 +20,7 @@ let lastFocused = null;
 function setAria(open){
   menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  drawer.inert = !open;
   overlay.hidden = !open;
   menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
 }
@@ -34,8 +35,8 @@ function openMenu(){
 
 function closeMenu(){
   body.classList.remove('is-menu-open');
+  if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus({ preventScroll: true });
   setAria(false);
-  if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
 }
 
 function toggleMenu(){
@@ -74,16 +75,22 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function scrollToAnchor(target) {
+  if (target.getAttribute('tabindex') === '-1') target.focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+}
+
 // Smooth scroll + close drawer on drawer links
 drawer?.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   e.preventDefault();
   const id = a.getAttribute('href');
-  const el = document.querySelector(id);
+  const el = document.getElementById(id.slice(1));
   closeMenu();
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollToAnchor(el);
 });
 
 // Smooth scroll for normal anchors
@@ -91,10 +98,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', (e) => {
     if (drawer && drawer.contains(a)) return;
     const id = a.getAttribute('href');
-    const el = document.querySelector(id);
+    const el = document.getElementById(id.slice(1));
     if (!el) return;
     e.preventDefault();
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToAnchor(el);
   });
 });
 
@@ -157,27 +164,6 @@ window.addEventListener('resize', () => {
     }).toString();
 
   btn.href = shareUrl;
-})();
-
-// ===== Sticky ticket bar: show after scroll, hide at top =====
-(() => {
-  const bar = document.getElementById('ticketBar');
-  if (!bar) return;
-
-  const SHOW_AFTER = 10; // px（ここより下にスクロールしたら表示）
-
-  const onScroll = () => {
-    if (window.scrollY > SHOW_AFTER) {
-      bar.classList.add('is-visible');
-    } else {
-      bar.classList.remove('is-visible');
-    }
-  };
-
-  // 初期状態を反映（リロード時対策）
-  onScroll();
-
-  window.addEventListener('scroll', onScroll, { passive: true });
 })();
 
 /* ==========ここからnew=============== */
@@ -254,106 +240,90 @@ window.addEventListener('resize', () => {
   });
 })();
 
-// ===== Countdown: days until 3/20 =====
+// ===== Previous event photo gallery =====
 (() => {
-  const el = document.getElementById('daysLeft');
-  const note = document.querySelector('.cta__note.countdown');
-  const important = document.querySelector('.cta__important');
+  const photo = document.getElementById('sokai-gallery-photo');
+  const gallery = document.getElementById('sokai-gallery-thumbs');
+  if (!photo || !gallery) return;
 
-  if (!note) return;
+  const buttons = Array.from(gallery.querySelectorAll('button'));
 
-  const TARGET = new Date(2026, 2, 20);
+  function selectPhoto(button) {
+    const thumbnail = button.querySelector('img');
+    photo.src = thumbnail.src;
+    photo.alt = thumbnail.alt;
+    photo.setAttribute('width', thumbnail.getAttribute('width'));
+    photo.setAttribute('height', thumbnail.getAttribute('height'));
 
-  const today = new Date();
-  const startOfToday = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate()
-  );
-
-  const diffMs = TARGET - startOfToday;
-  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-
-  if (diffDays > 0) {
-
-    // ===== 開催前 =====
-    if (el) el.textContent = diffDays;
-    if (important) {
-      important.textContent = "第1部チケット・配信チケット発売中";
-    }
-
-  } else if (diffDays === 0) {
-
-    // ===== 3/20 当日 =====
-    note.textContent = "＼総会開催日です！／";
-    if (important) {
-      important.textContent = "第1部チケット・配信チケット当日券発売中";
-    }
-
-  } else if (diffDays === -1) {
-
-    // ===== 3/21 =====
-    note.textContent = "＼総会開催日です！／";
-    if (important) {
-      important.textContent =
-        "チケットご購入は5/26（月）まで、アーカイブご視聴は6/2（月）まで可能です。";
-    }
-
-  } else {
-
-    // ===== 3/22以降 =====
-    note.innerHTML =
-      "ご来場ありがとうございました！<br>友の会総会2026は閉幕いたしました。";
-
-    if (important) {
-      important.textContent =
-        "チケットご購入は5/25（月）まで、アーカイブご視聴は6/1（月）まで可能です。";
-    }
-
+    buttons.forEach((option) => {
+      option.setAttribute('aria-pressed', String(option === button));
+    });
   }
 
+  gallery.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button) selectPhoto(button);
+  });
+
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const current = buttons.indexOf(document.activeElement);
+    if (current === -1) return;
+
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    const next = buttons[(current + direction + buttons.length) % buttons.length];
+    next.focus();
+    selectPhoto(next);
+  });
+
+  gallery.hidden = false;
 })();
 
-const btn = document.getElementById("newsToggle");
-const btnText = btn.querySelector(".news__toggle-text");
-const items = document.querySelectorAll("#newsList .news__item");
+// ===== News list =====
+(() => {
+  const btn = document.getElementById("newsToggle");
+  if (!btn) return;
+  const btnText = btn.querySelector(".news__toggle-text");
+  const items = document.querySelectorAll("#newsList .news__item");
 
-const visibleCount = 3;
-let opened = false;
+  const visibleCount = 3;
+  let opened = false;
 
-/* 初期状態 */
-
-items.forEach((item, i) => {
-  if (i >= visibleCount) {
-    item.classList.add("hidden");
-  }
-});
-
-/* ニュースが少ない場合はボタン非表示 */
-
-if (items.length <= visibleCount) {
-  btn.style.display = "none";
-}
-
-/* クリック */
-
-btn.addEventListener("click", () => {
-
-  opened = !opened;
+  /* 初期状態 */
 
   items.forEach((item, i) => {
     if (i >= visibleCount) {
-      item.classList.toggle("hidden");
+      item.classList.add("hidden");
     }
   });
 
-  btn.classList.toggle("open");
+  /* ニュースが少ない場合はボタン非表示 */
 
-  if (opened) {
-    btnText.textContent = "閉じる";
-  } else {
-    btnText.textContent = "もっと見る";
-    items[0].scrollIntoView({ behavior: "smooth" });
+  if (items.length <= visibleCount) {
+    btn.style.display = "none";
   }
 
-});
+  /* クリック */
+
+  btn.addEventListener("click", () => {
+
+    opened = !opened;
+
+    items.forEach((item, i) => {
+      if (i >= visibleCount) {
+        item.classList.toggle("hidden");
+      }
+    });
+
+    btn.classList.toggle("open");
+
+    if (opened) {
+      btnText.textContent = "閉じる";
+    } else {
+      btnText.textContent = "もっと見る";
+      items[0].scrollIntoView({ behavior: "smooth" });
+    }
+
+  });
+})();

@@ -1,0 +1,206 @@
+.page-sokai-2027 {
+  --sokai-accent: #aa3500;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+.page-sokai-2027 .brand__text_year,
+.page-sokai-2027 .site-footer__title span {
+  color: var(--sokai-accent);
+}
+
+.sokai-preview {
+  padding-bottom: 0;
+}
+
+.page-sokai-2027 :is(a, button):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.sokai-skip-link {
+  position: fixed;
+  z-index: 90;
+  top: 12px;
+  left: 16px;
+  padding: 8px 12px;
+  background: var(--bg);
+  transform: translateY(-160%);
+}
+
+.sokai-skip-link:focus {
+  transform: none;
+}
+
+.sokai-preview section {
+  scroll-margin-top: var(--header-h);
+}
+
+.sokai-preview section:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.sokai-preview__hero {
+  padding: clamp(28px, 5vw, 64px) 0;
+  background: #fff5e9;
+}
+
+.sokai-preview__hero-inner {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  text-align: center;
+}
+
+.sokai-preview__hero-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.sokai-preview__hero h1 {
+  margin: 0;
+  font-size: clamp(3.15rem, 8.5vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.sokai-preview__hero h1 span {
+  margin-inline-start: 0.12em;
+  color: var(--sokai-accent);
+}
+
+.sokai-preview__logo {
+  width: clamp(245px, 35vw, 435px);
+  height: auto;
+  margin: 0 auto 14px;
+}
+
+.sokai-preview__hero-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+@media (min-width: 760px) {
+  .sokai-preview__hero-inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    text-align: start;
+  }
+
+  .sokai-preview__hero h1 {
+    font-size: clamp(3.15rem, 6.5vw, 5.25rem);
+  }
+
+  .sokai-preview__hero .sokai-preview__logo,
+  .sokai-preview__hero .sokai-preview__venues {
+    margin-inline: 0;
+  }
+}
+
+.sokai-preview__date {
+  margin: 16px 0;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.sokai-preview__venues {
+  width: fit-content;
+  margin: 0 auto;
+  text-align: start;
+}
+
+.sokai-preview__venues div,
+.sokai-preview__details div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 16px;
+}
+
+.sokai-preview dt {
+  font-weight: 700;
+}
+
+.sokai-preview dd {
+  margin: 0;
+}
+
+.btn.sokai-preview__button {
+  background: var(--blue);
+  font-size: 1rem;
+  box-shadow: none;
+  text-align: center;
+  transition: transform 140ms ease;
+}
+
+.sokai-preview__button:hover {
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sokai-preview__button:hover {
+    background: #3923aa;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sokai-preview__button:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-sokai-2027 .sokai-preview__button {
+    transition: none;
+    transform: none;
+  }
+}
+
+.sokai-preview__section {
+  padding-top: clamp(30px, 5vw, 56px);
+  padding-bottom: clamp(32px, 6vw, 64px);
+}
+
+.sokai-preview__section + .sokai-preview__section {
+  border-top: 1px solid var(--line);
+}
+
+.sokai-preview__section h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.sokai-preview__prose {
+  max-inline-size: 44rem;
+}
+
+.sokai-preview__gallery-title {
+  margin: 24px 0 12px;
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+}
+
+.sokai-preview__details {
+  max-inline-size: 45rem;
+  margin: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sokai-preview__details div {
+  grid-template-columns: 9rem minmax(0, 1fr);
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sokai-preview__archive-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 680px) {
+  .sokai-preview__details div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
