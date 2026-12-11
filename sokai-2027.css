@@ -12,7 +12,7 @@
   padding-bottom: 0;
 }
 
-.page-sokai-2027 a:focus-visible {
+.page-sokai-2027 :is(a, button):focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
@@ -139,7 +139,17 @@
   margin: 0;
   font-size: clamp(1.45rem, 3vw, 2.25rem);
   line-height: 1.25;
+  text-wrap: balance;
   overflow-wrap: anywhere;
+}
+
+.sokai-preview__prose {
+  max-inline-size: 44rem;
+}
+
+.sokai-preview__gallery-title {
+  margin: 24px 0 12px;
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
 }
 
 .sokai-preview__details {

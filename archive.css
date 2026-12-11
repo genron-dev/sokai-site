@@ -58,24 +58,6 @@
   align-items: start;
 }
 
-.sokai-about-feature__photo {
-  margin: 0;
-}
-
-.sokai-about-feature__photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: var(--grey);
-  object-fit: contain;
-}
-
-.sokai-about-feature__photo figcaption {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 .sokai-about-history-list {
   margin: 0;
   padding: 0;

@@ -1485,3 +1485,33 @@ html{
   margin: 0;
   font-weight: 700;
 }
+
+/* 総会2026の写真ギャラリー */
+.sokai-gallery {
+  max-inline-size: 48rem;
+}
+
+.sokai-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.sokai-gallery__thumbs:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 12px);
+  margin-top: 10px;
+}
+
+.sokai-gallery__thumbs button {
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sokai-gallery__thumbs button[aria-pressed="true"] {
+  border-color: var(--sokai-accent, var(--archive-accent));
+}
