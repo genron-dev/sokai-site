@@ -80,11 +80,6 @@
   height: auto;
 }
 
-.sokai-preview__hero-photo,
-.sokai-preview .sokai-gallery > img {
-  border-radius: 16px;
-}
-
 @media (min-width: 760px) {
   .sokai-preview__hero-inner {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -185,12 +180,9 @@
   font-size: clamp(1.1rem, 3vw, 1.35rem);
 }
 
+.sokai-preview .sokai-gallery img,
 .sokai-preview .sokai-gallery__thumbs button {
-  border-radius: 14px;
-}
-
-.sokai-preview .sokai-gallery__thumbs img {
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 .sokai-preview__details {
