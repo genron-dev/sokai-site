@@ -78,7 +78,11 @@
 .sokai-preview__hero-photo {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+}
+
+.sokai-preview__hero-photo,
+.sokai-preview .sokai-gallery > img {
+  border-radius: 16px;
 }
 
 @media (min-width: 760px) {
@@ -179,6 +183,14 @@
 .sokai-preview__gallery-title {
   margin: 24px 0 12px;
   font-size: clamp(1.1rem, 3vw, 1.35rem);
+}
+
+.sokai-preview .sokai-gallery__thumbs button {
+  border-radius: 14px;
+}
+
+.sokai-preview .sokai-gallery__thumbs img {
+  border-radius: 10px;
 }
 
 .sokai-preview__details {
