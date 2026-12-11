@@ -58,6 +58,10 @@
   align-items: start;
 }
 
+.sokai-about-feature .sokai-gallery__thumbs:not([hidden]) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .sokai-about-history-list {
   margin: 0;
   padding: 0;

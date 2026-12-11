@@ -252,6 +252,8 @@ window.addEventListener('resize', () => {
     const thumbnail = button.querySelector('img');
     photo.src = thumbnail.src;
     photo.alt = thumbnail.alt;
+    photo.setAttribute('width', thumbnail.getAttribute('width'));
+    photo.setAttribute('height', thumbnail.getAttribute('height'));
 
     buttons.forEach((option) => {
       option.setAttribute('aria-pressed', String(option === button));
