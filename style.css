@@ -1486,6 +1486,22 @@ html{
   font-weight: 700;
 }
 
+.sokai-credited-photo {
+  position: relative;
+  margin: 0;
+}
+
+.sokai-photo-credit {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-end: 8px;
+  padding: 3px 7px;
+  background: rgb(0 0 0 / 76%);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 /* 総会2026の写真ギャラリー */
 .sokai-gallery {
   max-inline-size: 48rem;
